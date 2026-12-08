@@ -1,69 +1,55 @@
-import { GoogleLoginButton } from "./GoogleLoginButton";
+import GoogleLoginButton from "./GoogleLoginButton";
 
-export function SignInPanel() {
+function SignInPanel() {
   return (
-    <main className="page-shell">
-      <div aria-hidden="true" className="ambient ambient-one" />
-      <div aria-hidden="true" className="ambient ambient-two" />
+    <section className="signin-panel" aria-labelledby="signin-title">
+      <a className="brand" href="/" aria-label="Aster home">
+        <span className="brand-symbol" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+        </span>
+        <span>Aster</span>
+      </a>
 
-      <section aria-labelledby="welcome-title" className="signin-panel">
-        <div className="brand">
-          <span aria-hidden="true" className="brand-symbol">
-            <span />
-            <span />
-            <span />
-            <span />
-          </span>
-          <span>northstar</span>
+      <div className="panel-content">
+        <div className="eyebrow">
+          <span className="status-dot" aria-hidden="true" />
+          YOUR WORKSPACE AWAITS
         </div>
 
-        <div className="panel-content">
-          <div className="eyebrow">
-            <span className="status-dot" />
-            YOUR WORKSPACE, REIMAGINED
-          </div>
+        <h1 id="signin-title">
+          A clearer way
+          <br />
+          to <span>create.</span>
+        </h1>
 
-          <h1 id="welcome-title">
-            Good ideas
-            <br />
-            start <span>here.</span>
-          </h1>
-          <p className="intro">
-            Sign in to pick up where you left off and make room for what’s next.
+        <p className="intro">
+          Sign in to pick up where inspiration left off. Your ideas, all in one
+          place.
+        </p>
+
+        <div className="signin-actions">
+          <GoogleLoginButton />
+          <p className="terms">
+            By continuing, you agree to our{" "}
+            <a href="/terms">Terms of Service</a> and{" "}
+            <a href="/privacy">Privacy Policy</a>.
           </p>
-
-          <div className="signin-actions">
-            <GoogleLoginButton />
-            <p className="terms">
-              By continuing, you agree to our <a href="#terms">Terms</a> and{" "}
-              <a href="#privacy">Privacy Policy</a>.
-            </p>
-          </div>
         </div>
+      </div>
 
-        <footer className="panel-footer">
-          <span>© 2026 Northstar Studio</span>
-          <span className="footer-note">
-            <span className="footer-dot" />
-            Thoughtfully made for you
-          </span>
-        </footer>
-      </section>
-
-      <aside aria-hidden="true" className="visual-panel">
-        <div className="visual-grid" />
-        <div className="orbit orbit-large" />
-        <div className="orbit orbit-small" />
-        <div className="orb">
-          <div className="orb-highlight" />
-          <div className="orb-core" />
-        </div>
-        <div className="visual-caption">
-          <span className="caption-index">01 / 04</span>
-          <span className="caption-rule" />
-          <span>Make space for better work.</span>
-        </div>
-      </aside>
-    </main>
+      <footer className="panel-footer">
+        <span className="footer-note">
+          <span className="footer-dot" aria-hidden="true" />
+          Your creative space
+        </span>
+        <span>© 2026 Aster</span>
+      </footer>
+    </section>
   );
 }
+
+export { SignInPanel };
+export default SignInPanel;
