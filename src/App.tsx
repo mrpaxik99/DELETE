@@ -1,15 +1,11 @@
-import { GoogleLoginCard } from "./components/GoogleLoginCard";
-import { useGoogleLogin } from "./hooks/useGoogleLogin";
+import { useEffect } from "react";
+import { SignInPanel } from "./components/auth/SignInPanel";
+import { handleGoogleOAuthCallback } from "./services/googleOAuth";
 
 export default function App() {
-  const { profile, status, handleCredential, signOut } = useGoogleLogin();
+  useEffect(() =&gt; {
+    void handleGoogleOAuthCallback();
+  }, []);
 
-  return (
-    <GoogleLoginCard
-      profile={profile}
-      status={status}
-      onCredential={handleCredential}
-      onSignOut={signOut}
-    />
-  );
+  return &lt;SignInPanel /&gt;;
 }
